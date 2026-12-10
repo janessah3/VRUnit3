@@ -1,29 +1,27 @@
 let scene;
-let snowman;
+let mySnowman;
 
 
 window.addEventListener("DOMContentLoaded",function() {
   scene = document.querySelector("a-scene")
-  snowmanBody = document.getElementById("snowman-body");
-  snowman.a = 0;
-  snowman.da = 1;
+  mySnowman = document.getElementById("mySnowman");
+  mySnowman.r = -45;
+  mySnowman.dr = 1;
 
-snowman.addEventListener("mouseenter", function(){
-     snowman.rotate = true
+   mySnowman.addEventListener("mouseenter", function(){
+     this.rotate = true
    })
 
-   snowman.addEventListener("mouseleave", function(){
-     snowman.rotate = false
+   mySnowman.addEventListener("mouseleave", function(){
+     this.rotate = false
    })
-  
-      
   loop();
 })
 
 function loop(){
-   if(snowman.rotate){
-    snowman.x += snowman.dx;
-    snowman.setAttribute("rotation",{x:0, y: snowman.a, z:0});
+   if(mySnowman.rotate){
+    mySnowman.r += mySnowman.dr;
+    mySnowman.setAttribute("rotation",{x:0, y: mySnowman.r, z:0});
   }
 
     
